@@ -1,26 +1,77 @@
 # Spring REST Template Client Demo
 
-#### Spring REST web service client demo 
+[![Java CI with Gradle](https://github.com/hendisantika/spring-rest-web-service-client-demo/actions/workflows/gradle.yml/badge.svg)](https://github.com/hendisantika/spring-rest-web-service-client-demo/actions/workflows/gradle.yml)
+![Java](https://img.shields.io/badge/Java-25-orange?logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.0-6DB33F?logo=springboot)
+![Gradle](https://img.shields.io/badge/Gradle-9.9.3-02303A?logo=gradle)
+![Dependabot](https://img.shields.io/badge/Dependabot-enabled-025E8C?logo=dependabot)
 
-On this page we will provide how to use spring RestTemplate to consume RESTful Web Service. RestTemplate communicates HTTP server using RESTful principals. RestTemplate provides different methods to communicate that will accept URI template, URI variables, response type and request object as arguments. It uses HTTP methods such as GET, POST, HEAD, PUT, DELETE etc. It also handles HTTP connections. In our example we will discuss consuming JSON and XML response. Now find the description of RestTemplate methods used in our example. 
+#### Spring REST web service client demo
 
-**getForObject()** : It retrieves an entity using HTTP GET method on the given URL. 
-**exchange()** : Executes the HTTP method for the given URI. It returns ResponseEntity. It can communicate using any HTTP method. 
-**headForHeaders()** : Retrieves all headers. It uses HTTP HEAD method. 
-**getForEntity()** : It retrieves an entity by using HTTP GET method for the given URL. It returns ResponseEntity. 
-**delete()** : Deletes the resources at the given URL. It uses HTTP DELETE method. 
-**put()**: It creates new resource or update for the given URL using HTTP PUT method. 
-**postForObject()**: It creates new resource using HTTP POST method and returns an entity. 
-**postForLocation()**: It creates new resource using HTTP POST method and returns the location of created new resource. 
-**postForEntity()**: It creates news resource using HTTP POST method to the given URI template. It returns ResponseEntity.
- 
-Software Used
-We are using following software in our example. 
-1. Java 8 
-2. Spring 4.3 
-3. Gradle 3.3 
-4. Tomcat 8.0 
-5. IntelliJ IDEA
+On this page we will provide how to use spring RestTemplate to consume RESTful Web Service. RestTemplate communicates HTTP server using RESTful principals. RestTemplate provides different methods to communicate that will accept URI template, URI variables, response type and request object as arguments. It uses HTTP methods such as GET, POST, HEAD, PUT, DELETE etc. It also handles HTTP connections. In our example we will discuss consuming JSON and XML response. Now find the description of RestTemplate methods used in our example.
+
+| Method | Description |
+|---|---|
+| **getForObject()** | Retrieves an entity using HTTP GET method on the given URL. |
+| **exchange()** | Executes the HTTP method for the given URI and returns `ResponseEntity`. It can communicate using any HTTP method. |
+| **headForHeaders()** | Retrieves all headers. It uses HTTP HEAD method. |
+| **getForEntity()** | Retrieves an entity by using HTTP GET method for the given URL and returns `ResponseEntity`. |
+| **delete()** | Deletes the resources at the given URL. It uses HTTP DELETE method. |
+| **put()** | Creates new resource or updates it for the given URL using HTTP PUT method. |
+| **postForObject()** | Creates new resource using HTTP POST method and returns an entity. |
+| **postForLocation()** | Creates new resource using HTTP POST method and returns the location of the created resource. |
+| **postForEntity()** | Creates new resource using HTTP POST method to the given URI template and returns `ResponseEntity`. |
+
+> **Note:** Since Spring Framework 7 / Spring Boot 4, `RestTemplate` is deprecated in favour of
+> [`RestClient`](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html#rest-restclient).
+> The demos still use `RestTemplate` for learning purposes, so you will see `[removal]` compiler warnings.
+
+## Tech Stack
+
+| Tool | Version |
+|---|---|
+| Java (JDK) | 25 (Gradle toolchain) |
+| Spring Boot | 4.2.0 |
+| Gradle (wrapper) | 9.9.3 |
+| Jakarta XML Binding (JAXB) | managed by Spring Boot |
+| IDE | IntelliJ IDEA |
+
+## Requirements
+
+- JDK 25 (e.g. [Eclipse Temurin](https://adoptium.net/)). Gradle toolchains will pick it up automatically.
+- No local Gradle installation needed — use the included Gradle Wrapper (`./gradlew`).
+- A running REST server on `http://localhost:8080/spring-rest` (see [server code](#spring-rest-web-service-server-code) below) for the demos to call.
+
+## Build & Run
+
+```bash
+# Clone
+git clone https://github.com/hendisantika/spring-rest-web-service-client-demo.git
+cd spring-rest-web-service-client-demo
+
+# Build (compile + test)
+./gradlew clean build
+
+# Run the default demo (GetForObjectDemoWithJSON)
+./gradlew bootRun
+
+# Run any other demo by passing its main class
+./gradlew bootRun -PmainClass=com.hendisantika.GetForEntityDemo
+./gradlew bootRun -PmainClass=com.hendisantika.PostForObjectDemo
+```
+
+Available demo classes (package `com.hendisantika`):
+`GetForObjectDemoWithJSON`, `GetForObjectDemoWithXML`, `GetForEntityDemo`, `ExchangeDemo`, `HeadForHeadersDemo`,
+`DeleteDemo`, `PutDemo`, `PostForObjectDemo`, `PostForLocationDemo`, `PostForEntityDemo`, `currency.App`.
+
+## CI/CD & Dependency Updates
+
+- **GitHub Actions** — [`.github/workflows/gradle.yml`](.github/workflows/gradle.yml) builds the project on JDK 25 (Temurin)
+  for every push/PR to `master` and submits the Gradle dependency graph for Dependabot security alerts.
+- **Dependabot** — [`.github/dependabot.yml`](.github/dependabot.yml) checks Gradle dependencies and GitHub Actions
+  every Monday 05:00 (Asia/Jakarta). Updates are grouped (Spring Boot, JAXB, test libraries, GitHub Actions),
+  labelled, and use conventional commit prefixes (`chore(deps)`, `ci(deps)`). Major Spring Boot upgrades are ignored
+  so they can be migrated manually.
 
 ### getForObject() for JSON
 Sever Response as JSON for the URL 
@@ -121,11 +172,11 @@ public class Person {
 
 **Company.java**
 ```aidl
-import javax.xml.bind.annotation.XmlAccessType;
-import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlAttribute;
-import javax.xml.bind.annotation.XmlElement;
-import javax.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlAttribute;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlRootElement;
 @XmlRootElement(name="company-info", namespace="com.hendisantika" )
 @XmlAccessorType(XmlAccessType.NONE)
 public class Company {
@@ -165,16 +216,32 @@ public class Company {
 ```
 
 **build.gradle**
-```aidl
-apply plugin: 'java'
-apply plugin: 'eclipse'
-archivesBaseName = 'rest-client'
-version = '1.0-SNAPSHOT' 
+```groovy
+plugins {
+    id 'org.springframework.boot' version '4.2.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'java'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
 repositories {
     mavenCentral()
 }
+
 dependencies {
-    compile 'org.springframework.boot:spring-boot-starter-web:1.5.2.RELEASE'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'jakarta.xml.bind:jakarta.xml.bind-api'
+    runtimeOnly 'org.glassfish.jaxb:jaxb-runtime'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+springBoot {
+    mainClass = providers.gradleProperty('mainClass').orElse('com.hendisantika.GetForObjectDemoWithJSON')
 }
 ```
   
@@ -322,7 +389,7 @@ public class PutDemo {
     }
 }
 ```  
-##RestTemplate postForObject()
+### RestTemplate postForObject()
 Server code.
 ```aidl
 @RequestMapping(value="/saveinfo/{id}/{name}", method = RequestMethod.POST)
@@ -340,7 +407,7 @@ public class PostForObjectDemo {
     public static void main(String args[]) {
         RestTemplate restTemplate = new RestTemplate();
         String url = "http://localhost:8080/spring-rest/data/saveinfo/{id}/{name}";
-        Map>String, String> map = new HashMap<String, String>();
+        Map<String, String> map = new HashMap<String, String>();
         map.put("id", "111");
         map.put("name", "Shyam");
 	Address address = new Address("Jawa Barat", "Cimahi", "UP");
@@ -423,7 +490,7 @@ Output.
 Cimahi
 Jawa Barat
 ``` 
-###Spring REST Web Service Server Code
+### Spring REST Web Service Server Code
 Find spring REST web service server code used in our example. Here **Address** and **Person** class are same as used in our spring REST client code. 
 
 **PersonController.java**
